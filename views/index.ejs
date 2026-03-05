@@ -1,0 +1,50 @@
+<%- include("partials/header.ejs") %>
+<div class="container">
+  <div class="header-bar">
+    <div class="brand">
+      <h1>The Oscar List</h1>
+    </div>
+    <a class="btn secondary" href="/oscarlist">View My Oscar List</a>
+  </div>
+  
+    <form class="search" action="/search" method="POST">
+      <input
+        type="text"
+        name="query"
+        placeholder="Search for a movie..."
+        value="<%= query %>"
+        required
+      />
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <% if (movies) { %>
+      <% if (movies.length === 0) { %>
+        <p class="meta">No results found.</p>
+      <% } else { %>
+        <div class="grid">
+          <% movies.forEach(movie => { %>
+            <div class="card">
+              <% if (movie.poster_path) { %>
+                <a href="/movie/<%= movie.id %>">
+                  <img class="poster" src="https://image.tmdb.org/t/p/w342<%= movie.poster_path %>" alt="<%= movie.title %>">
+                </a>
+              <% } else { %>
+                <div class="poster"></div>
+                <% } %>
+
+                <div class="card-body">
+                  <h3 class="card-title">
+                    <a href="/movie/<%= movie.id %>"><%= movie.title %></a>
+                  </h3>
+                  <p class="meta"><%= movie.release_date ? movie.release_date.slice(0,4) : "N/A" %></p>
+                </div>
+          
+            </div>
+          <% }) %>
+        </div>
+        
+      <% } %>
+    <% } %>
+</div>
+<%- include("partials/footer.ejs") %>
